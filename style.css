@@ -1,0 +1,141 @@
+:root {
+  --bg: #1a1230;
+  --text: #f3edfa;
+  --muted: #c4b9db;
+  --pink: #ff9fbd;
+  --gold: #f6e3b4;
+  --teal: #7eead9;
+  --violet: #a58cff;
+  --card: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --rainbow: linear-gradient(90deg, #ffb3c7, #f6e3b4 35%, #8fe9dc 68%, #b9a6ff);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+/* Soft colored glows behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(48rem 34rem at 8% -8%, rgba(255, 143, 177, 0.32), transparent 62%),
+    radial-gradient(44rem 34rem at 100% 12%, rgba(126, 234, 217, 0.2), transparent 62%),
+    radial-gradient(56rem 44rem at 55% 112%, rgba(124, 92, 255, 0.4), transparent 62%),
+    linear-gradient(160deg, #1a1230 0%, #2b1a4c 55%, #1d1540 100%);
+}
+
+a { color: var(--pink); text-underline-offset: 3px; }
+a:hover { color: var(--gold); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem; }
+
+/* Navigation */
+nav { padding: 1.5rem 0; }
+nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+nav a { display: inline-block; color: var(--muted); text-decoration: none; }
+nav a:hover, nav a[aria-current="page"] { color: var(--pink); }
+
+/* Titles */
+h1, .page-title {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  background: var(--rainbow);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  padding-bottom: 0.1em;
+}
+h1 { font-size: clamp(3rem, 12vw, 6rem); margin: 2rem 0 1rem; }
+.page-title { font-size: clamp(2.4rem, 9vw, 4rem); margin: 2rem 0 0.75rem; }
+
+h2 {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: 2rem;
+  margin: 0 0 1rem;
+  display: inline-block;
+}
+
+.hero { padding: 1.5rem 0 2.5rem; }
+.tagline { font-size: 1.2rem; color: var(--muted); max-width: 32rem; margin: 0; }
+.page-intro { color: var(--muted); margin: 0 0 2.5rem; }
+
+p { margin: 0 0 1rem; max-width: 38rem; }
+p:last-child { margin-bottom: 0; }
+
+/* Cards */
+section, .entry {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(6px);
+}
+section:nth-of-type(odd) { box-shadow: inset 4px 0 0 var(--pink); }
+section:nth-of-type(even) { box-shadow: inset 4px 0 0 var(--teal); }
+.entry:nth-child(3n+1) { box-shadow: inset 4px 0 0 var(--pink); }
+.entry:nth-child(3n+2) { box-shadow: inset 4px 0 0 var(--teal); }
+.entry:nth-child(3n) { box-shadow: inset 4px 0 0 var(--violet); }
+
+/* Articles and videos */
+.entries { list-style: none; margin: 0; padding: 0; }
+.entry h2 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+.entry h2 a { color: var(--text); text-decoration: none; }
+.entry h2 a:hover { color: var(--pink); }
+.entry .meta { color: var(--gold); font-size: 0.9rem; margin: 0 0 0.5rem; }
+.video { position: relative; aspect-ratio: 16 / 9; margin: 1rem 0 0; max-width: 38rem; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 10px; }
+
+/* Contact buttons */
+.links { list-style: none; padding: 0; margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.links a {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.05);
+}
+.links a:hover { color: #1a1230; background: var(--rainbow); border-color: transparent; }
+
+footer { padding: 1.5rem 0 3rem; color: var(--muted); font-size: 0.9rem; }
+
+/* Hover effects: text grows slightly under the pointer. Only on devices with a real
+   pointer, and not for people who have asked their system to reduce motion. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  h1, .page-title, h2, p, .meta, nav a, .links a, section, .entry {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    transform-origin: left center;
+  }
+  h1:hover, .page-title:hover { transform: scale(1.05); }
+  h2:hover { transform: scale(1.08); }
+  p:hover { transform: scale(1.04); }
+  .meta:hover { transform: scale(1.08); }
+  nav a:hover { transform: scale(1.15); }
+  .links a:hover { transform: scale(1.08); transform-origin: center; }
+  section:hover, .entry:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 159, 189, 0.5);
+    box-shadow: 0 10px 30px rgba(124, 92, 255, 0.28);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
