@@ -39,7 +39,7 @@ a { color: var(--pink); text-underline-offset: 3px; }
 a:hover { color: var(--gold); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
 
-.wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem; }
+.wrap { max-width: 80rem; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 4rem); }
 
 /* Navigation */
 nav { padding: 1.5rem 0; }
@@ -75,7 +75,7 @@ h2 {
 .tagline { font-size: 1.2rem; color: var(--muted); max-width: 32rem; margin: 0; }
 .page-intro { color: var(--muted); margin: 0 0 2.5rem; }
 
-p { margin: 0 0 1rem; max-width: 38rem; }
+p { margin: 0 0 1rem; max-width: none; }
 p:last-child { margin-bottom: 0; }
 
 /* Cards */
@@ -99,7 +99,7 @@ section:nth-of-type(even) { box-shadow: inset 4px 0 0 var(--teal); }
 .entry h2 a { color: var(--text); text-decoration: none; }
 .entry h2 a:hover { color: var(--pink); }
 .entry .meta { color: var(--gold); font-size: 0.9rem; margin: 0 0 0.5rem; }
-.video { position: relative; aspect-ratio: 16 / 9; margin: 1rem 0 0; max-width: 38rem; }
+.video { position: relative; aspect-ratio: 16 / 9; margin: 1rem 0 0; max-width: 100%; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 10px; }
 
 /* Contact buttons */
@@ -138,4 +138,10 @@ footer { padding: 1.5rem 0 3rem; color: var(--muted); font-size: 0.9rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+@media (max-width: 600px) {
+  body { font-size: 1rem; }
+  h1 { font-size: clamp(2.4rem, 11vw, 6rem); }
+  section, .entry { padding: 1.25rem; }
+  nav ul { gap: 1rem; }
 }
