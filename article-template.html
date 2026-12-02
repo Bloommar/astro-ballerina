@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Title of your article | AstroBallerina</title>
+  <meta name="description" content="One sentence describing this article.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="article.css">
+
+  <!-- Maths: lets you type LaTeX. Use $...$ for maths inside a sentence and $$...$$ for an equation on its own line. -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="writing.html" aria-current="page">Articles</a></li>
+        <li><a href="tutorials.html">Tutorials</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <h1 class="page-title">Title of your article</h1>
+
+      <article class="post">
+        <p class="meta">Article, 1 December 2026</p>
+
+        <p>Write your introduction here. Each paragraph goes inside its own <code>&lt;p&gt;</code> tags.</p>
+
+        <h2>A section with maths</h2>
+        <p>Maths inside a sentence is written between single dollar signs. For example, the planet radius is $R_p$ and the star radius is $R_\star$.</p>
+        <p>An equation on its own line goes between double dollar signs. The depth of a transit is roughly</p>
+        $$\delta = \left(\frac{R_p}{R_\star}\right)^2 .$$
+        <p>You can write any LaTeX you would use in a paper, such as</p>
+        $$H = \frac{k_B T}{\mu\, g} .$$
+        <p>If you need a real dollar sign in the text, write <code>\$</code>.</p>
+
+        <h2>A section with an image</h2>
+        <figure>
+          <img src="images/example-figure.svg" alt="Describe the image in one sentence, for people using screen readers" loading="lazy">
+          <figcaption>Figure 1: Write a caption here saying what the figure shows.</figcaption>
+        </figure>
+
+        <h2>Code, quotes and lists</h2>
+        <pre><code>import numpy as np
+depth = (rp / rs) ** 2</code></pre>
+        <ul>
+          <li>First point</li>
+          <li>Second point</li>
+        </ul>
+        <blockquote>A quote or a key idea can go here.</blockquote>
+
+        <h2>References</h2>
+        <p>Author et al. (year), <a href="https://example.com">title of the paper</a>.</p>
+      </article>
+
+      <p><a href="writing.html">&larr; Back to all articles</a></p>
+    </main>
+
+    <footer>
+      &copy; 2026 AstroBallerina
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+/* Extra styles for article and tutorial pages. Load it after style.css. */
+.post {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  margin-bottom: 1.5rem;
+}
+.post p, .post li { max-width: 46rem; }
+.post h2 { font-size: 1.7rem; margin: 2rem 0 0.75rem; display: block; }
+.post h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.35rem; margin: 1.5rem 0 0.5rem; }
+.post > :first-child { margin-top: 0; }
+.post img { display: block; max-width: 100%; height: auto; border-radius: 10px; }
+.post figure { margin: 1.75rem 0; }
+.post figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem; max-width: 46rem; }
+.post mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 0.5rem 0; }
+.post pre { background: rgba(0, 0, 0, 0.35); padding: 1rem; border-radius: 10px; overflow-x: auto; }
+.post code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; }
+.post :not(pre) > code { background: rgba(255, 255, 255, 0.1); padding: 0.1em 0.35em; border-radius: 4px; }
+.post blockquote { border-left: 3px solid var(--pink); margin: 1.5rem 0; padding: 0.25rem 1rem; color: var(--muted); }
+.post .meta { color: var(--gold); font-size: 0.9rem; }
+
+/* Long reading text should stay still when the pointer passes over it */
+.post h2:hover, .post h3:hover, .post p:hover, .post li:hover, .post .meta:hover { transform: none; }
